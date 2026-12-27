@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="status_on">Con wifi</string>
+    <string name="status_lost">El wifi se acaba de ir</string>
+    <string name="status_away">Sin wifi</string>
+    <string name="status_stopped">Sin vigilar</string>
+    <string name="detail_on">Te avisaré cuando se pierda.</string>
+    <string name="detail_lost">Espero un momento por si vuelve.</string>
+    <string name="detail_away">El próximo aviso será cuando te conectes a un wifi y lo pierdas.</string>
+    <string name="detail_stopped">Pulsa el botón y el móvil sonará y vibrará cuando pierda el wifi.</string>
+    <string name="start">Avísame</string>
+    <string name="stop">Dejar de avisar</string>
+    <string name="settings">Ajustes</string>
+    <string name="delay">Esperar antes de avisar</string>
+    <string name="delay_now">Lo antes posible (3 segundos)</string>
+    <string name="delay_20s">20 segundos</string>
+    <string name="delay_1m">1 minuto</string>
+    <string name="delay_5m">5 minutos</string>
+    <string name="tell_back">Avisar también cuando vuelva el wifi</string>
+    <string name="tell_switched_off">Avisar aunque haya apagado yo el wifi</string>
+    <string name="sound">Sonido y vibración</string>
+    <string name="test">Probar el aviso</string>
+    <string name="notices_title">El aviso no se puede mostrar</string>
+    <string name="notices_text">Las notificaciones de esta app están desactivadas.</string>
+    <string name="fix_notices">Activarlas</string>
+    <string name="battery_title">El móvil puede parar la vigilancia</string>
+    <string name="battery_text">Para ahorrar batería, Android puede cerrar esta app mientras no la usas. Déjala funcionar sin ese límite.</string>
+    <string name="fix_battery">Permitirlo</string>
+    <string name="privacy">Esta app no puede usar Internet. No sabe cómo se llama tu wifi ni dónde estás.</string>
+    <string name="channel_watch">Vigilancia</string>
+    <string name="channel_alert">Wifi perdido</string>
+    <string name="gone_title">Has perdido el wifi</string>
+    <string name="gone_mobile">El móvil está usando datos.</string>
+    <string name="gone_nothing">El móvil no tiene otra conexión ahora. ¿Están los datos activados?</string>
+    <string name="back_title">Ha vuelto el wifi</string>
+    <string name="back_text">El móvil vuelve a estar con wifi.</string>
+    <string name="test_title">Esto es una prueba</string>
+    <string name="test_text">Así suena el aviso.</string>
+    <string name="network_settings">Redes</string>
+</resources>
