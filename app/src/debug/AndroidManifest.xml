@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Only in the version for tests: in Android 8 the shell cannot switch the Wi-Fi off, an app can. -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+</manifest>

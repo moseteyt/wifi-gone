@@ -5,6 +5,7 @@ import android.app.Notification
 import android.app.NotificationManager
 import android.content.Intent
 import android.content.res.Configuration
+import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.ParcelFileDescriptor
 import android.view.View
@@ -32,7 +33,7 @@ class WifiGoneTest {
     @Before
     fun fresh() {
         shell("mkdir -p $SHOTS")
-        shell("svc wifi enable")
+        wifi(true)
         if (Build.VERSION.SDK_INT >= 33) shell("pm grant ${context.packageName} android.permission.POST_NOTIFICATIONS")
         shell("dumpsys deviceidle whitelist +${context.packageName}")
         context.getSystemService(NotificationManager::class.java).cancelAll()
@@ -43,7 +44,7 @@ class WifiGoneTest {
     @After
     fun tidyUp() {
         WatchService.ask(context, WatchService.ACTION_STOP)
-        shell("svc wifi enable")
+        wifi(true)
     }
 
     @Test
@@ -55,7 +56,7 @@ class WifiGoneTest {
         startOnWifi()
         shot("on")
 
-        shell("svc wifi disable")
+        wifi(false)
         waitFor("the warning") { alert() == context.getString(R.string.gone_title) }
         assertEquals(Phase.AWAY, store.state.phase)
         waitFor("the screen to say so") { text(R.id.status) == context.getString(R.string.status_away) }
@@ -63,7 +64,7 @@ class WifiGoneTest {
         shot("gone")
         shell("cmd statusbar collapse")
 
-        shell("svc wifi enable")
+        wifi(true)
         waitFor("the good news", seconds = 90) { alert() == context.getString(R.string.back_title) }
         waitFor("the screen to say so") { text(R.id.status) == context.getString(R.string.status_on) }
 
@@ -75,7 +76,7 @@ class WifiGoneTest {
     fun saysNothingWhenItIsSwitchedOffByHand() {
         open()
         startOnWifi()
-        shell("svc wifi disable")
+        wifi(false)
         waitFor("the app to notice") { store.state.phase == Phase.AWAY }
         Thread.sleep(2_000)
         assertEquals(null, alert())
@@ -117,6 +118,11 @@ class WifiGoneTest {
     }
 
     // ---- Tools ------------------------------------------------------------------------------
+
+    private fun wifi(on: Boolean) {
+        if (Build.VERSION.SDK_INT >= 28) shell("svc wifi ${if (on) "enable" else "disable"}")
+        else @Suppress("DEPRECATION") assertTrue(context.getSystemService(WifiManager::class.java).setWifiEnabled(on))
+    }
 
     private fun startOnWifi() {
         click(R.id.toggle)
