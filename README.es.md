@@ -4,6 +4,8 @@ Una app de Android que hace sonar y vibrar el móvil cuando pierde el wifi, para
 
 [English](README.md) · **Español**
 
+<img src="docs/screen-es.png" width="270" alt="La app: «Con wifi. Te avisaré cuando se pierda», y sus ajustes">
+
 ## Por qué
 
 Android pasa del wifi a los datos sin decir nada, y si los datos están apagados te quedas sin conexión. En el foro de F-Droid alguien [pidió en noviembre de 2026](https://forum.f-droid.org/t/notify-when-losing-wifi/34982) algo que hiciera ruido o vibrara al perder el wifi, después de salir de casa con los datos apagados y darse cuenta al mandar un mensaje importante.

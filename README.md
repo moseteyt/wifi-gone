@@ -4,6 +4,8 @@ An Android app that makes the phone sound and vibrate when it loses the Wi-Fi, s
 
 **English** · [Español](README.es.md)
 
+<img src="docs/screen.png" width="270" alt="The app: “On Wi-Fi. You will be told when it is lost”, and its settings"> <img src="docs/warning.png" width="270" alt="The notification: “You have lost the Wi-Fi. The phone is using mobile data”">
+
 ## Why
 
 Android changes from Wi-Fi to mobile data without a word, and if mobile data is off you are simply cut off. In the F-Droid forum somebody [asked in November 2026](https://forum.f-droid.org/t/notify-when-losing-wifi/34982) for "something that will make noise or vibrate when the WiFi connection is lost", after leaving home with mobile data off and missing it when sending an important text.
